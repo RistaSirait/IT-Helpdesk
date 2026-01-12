@@ -50,10 +50,8 @@ class UnitResource extends Resource
     {
         return [
             'index' => ListUnits::route('/'),
-            'create' => CreateUnit::route('/create'),
-            'view' => ViewUnit::route('/{record}'),
-            'edit' => EditUnit::route('/{record}/edit'),
+    
         ];
     }
-    
+
 }

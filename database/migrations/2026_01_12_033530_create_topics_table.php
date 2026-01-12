@@ -10,19 +10,16 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('units', function (Blueprint $table) {
-    $table->id();
-    $table->string('name'); 
-    $table->timestamps();
-});
-    }
+{
+    Schema::create('topics', function (Blueprint $table) {
+        $table->id();
+        $table->string('name');
+        $table->timestamps();
+    });
+}
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('topics');
-    }
+public function down(): void
+{
+    Schema::dropIfExists('topics');
+}
 };

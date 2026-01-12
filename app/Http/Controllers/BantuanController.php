@@ -98,4 +98,16 @@ public function store(Request $request)
 {
     return Excel::download(new BantuanExport, 'laporan-bantuan-' . date('Y-m-d') . '.xlsx');
 }
+// app/Http/Controllers/BantuanController.php
+public function create()
+{
+    // Mengambil data unit dan dikelompokkan berdasarkan kategori
+    $units = \App\Models\Unit::all()->groupBy('category');
+    
+    // Mengambil data topik dari database
+    $topics = \App\Models\Topic::all(); 
+
+    // Pastikan view yang dipanggil adalah 'welcome'
+    return view('welcome', compact('units', 'topics'));
+}
 }

@@ -69,33 +69,21 @@
                 @csrf
                 
                 <div>
-                    <label class="form-label">Bagian/Unit</label>
-                    <select name="bagian_unit" class="searchable-select w-full" data-placeholder="Pilih lokasi">
-                        <option></option>
-                        <optgroup label="Kantor Direksi">
-                            <option>Akuntansi dan Keuangan</option>
-                            <option>Tanaman</option>
-                            <option>SEVP Operation I</option>
-                            <option>SEVP Operation II</option>
-                            <option>SEVP BS</option>
-                            <option>Teknik dan Pengolahan</option>
-                            <option>Operasional Strategis</option>
-                            <option>Pengadaan dan Teknologi Informasi</option>
-                            <option>Sekretariat dan Hukum</option>
-                            <option>SDM dan Sistem Manajemen</option>
-                        </optgroup>
-                        <optgroup label="Unit Usaha">
-                            <option>UNIT USAHA PKS DOSIN</option>
-                            <option>UNIT USAHA BAH JAMBI</option>
-                            <option>UNIT USAHA MARIHAT</option>
-                            <option>UNIT USAHA DOLOK ILIR</option>
-                            <option>UNIT USAHA LARAS</option>
-                            <option>UNIT USAHA DOLOK SINUMBAH</option>
-                            <option>UNIT USAHA TONDUHAN</option>
-                            <option>UNIT USAHA GUNUNG BAYU</option>
-                        </optgroup>
-                    </select>
-                </div>
+    <label class="form-label">Bagian/Unit</label>
+    <select name="bagian_unit" class="searchable-select w-full" data-placeholder="Pilih lokasi">
+        <option></option>
+        
+        @foreach($units as $categoryName => $groupUnits)
+            {{-- Ini akan memunculkan "Kantor Direksi" atau "Unit Usaha" --}}
+            <optgroup label="{{ $categoryName }}">
+                @foreach($groupUnits as $unit)
+                    <option value="{{ $unit->id }}">{{ $unit->name }}</option>
+                @endforeach
+            </optgroup>
+        @endforeach
+        
+    </select>
+</div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
@@ -114,20 +102,15 @@
                 </div>
 
                 <div>
-                    <label class="form-label">Topik Bantuan</label>
-                    <select name="topik_bantuan" class="searchable-select w-full" data-placeholder="Pilih Topik">
-                        <option></option>
-                        <option>IPS / Aplikasi Tidak Dapat Diakses</option>
-                        <option>IPS / Change Request</option>
-                        <option>IPS / Kesalahan Sistem (Error/Bug)</option>
-                        <option>IPS / Registrasi Tim HPS/Pengadaan</option>
-                        <option>IPS / Permintaan User Baru</option>
-                        <option>SAP / Change Request</option>
-                        <option>SAP / Penambahan Otorisasi</option>
-                        <option>Operasional Kantor Pusat/Gangguan Perangkat Kerja</option>
-                        <option>Operasional Kantor Pusat/Instalasi Aplikasi</option>
-                    </select>
-                </div>
+    <label class="form-label">Topik Bantuan</label>
+    <select name="topik_bantuan" class="searchable-select w-full" data-placeholder="Pilih Topik">
+        <option></option>
+        {{-- Looping data Topik dari database --}}
+        @foreach($topics as $topic)
+            <option value="{{ $topic->id }}">{{ $topic->name }}</option>
+        @endforeach
+    </select>
+</div>
 
                 <div>
                     <label class="form-label">Deskripsi Umum Masalah</label>

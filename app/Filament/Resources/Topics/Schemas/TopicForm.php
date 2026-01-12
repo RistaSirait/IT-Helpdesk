@@ -9,8 +9,11 @@ class TopicForm
     public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->components([
-                //
-            ]);
+        ->components([
+            \Filament\Forms\Components\TextInput::make('name')
+                ->label('Nama Topik')
+                ->required()
+                ->placeholder('Contoh: Masalah Jaringan'),
+        ]);
     }
 }
