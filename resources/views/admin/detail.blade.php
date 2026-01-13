@@ -24,9 +24,7 @@
                 <a href="/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 border-b">
                     <i class="fa-solid fa-rotate mr-2"></i> Switch ke User
                 </a>
-                <button onclick="window.print()" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 border-b">
-                    <i class="fa-solid fa-file-export mr-2"></i> Export Data
-                </button>
+
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
