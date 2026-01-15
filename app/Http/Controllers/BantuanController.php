@@ -15,7 +15,7 @@ class BantuanController extends Controller
     public function index(Request $request)
     {
         $perPage = $request->get('per_page', 10);
-        $query = Bantuan::latest();
+        $query = Bantuan::with(['unit', 'topic'])->latest();
 
         // Pencarian
         if ($request->filled('search')) {
@@ -41,36 +41,33 @@ class BantuanController extends Controller
     // Simpan data dari form user
 public function store(Request $request)
 {
-    // 1. Validasi tetap sama
+    // 1. Validasi
     $request->validate([
         'email' => 'required|email',
         'nama' => 'required',
-        'bagian_unit' => 'required|exists:units,id',
-        'topik_bantuan' => 'required|exists:topics,id',
+        'bagian_unit' => 'required',
+        'topik_bantuan' => 'required',
+        'penjelasan' => 'nullable',
     ]);
 
-    // 2. Logic upload file tetap sama
-    $filePaths = [];
-    if ($request->hasFile('attachment')) {
-        foreach ($request->file('attachment') as $file) {
-            $path = $file->store('attachments', 'public');
-            $filePaths[] = $path;
-        }
-    }
-
-    // 3. SIMPAN KE MODEL TICKET (Bukan Bantuan)
-    Ticket::create([
-        'ticket_number' => 'SAP' . str_pad(Ticket::count() + 1, 5, '0', STR_PAD_LEFT), // Generate no tiket otomatis
-        'unit_id'       => $request->bagian_unit,
-        'topic_id'      => $request->topik_bantuan,
-        'user_name'     => $request->nama,
-        'user_email'    => $request->email,
-        'user_phone'    => $request->no_hp,
-        'description'   => $request->deskripsi,
+    // 2. Simpan data ke tabel bantuans
+    Bantuan::create([
+        // Pastikan nama kolom di kiri (database) sama dengan di Model $fillable
+        'ticket_number' => 'SAP' . str_pad(Bantuan::count() + 1, 5, '0', STR_PAD_LEFT),
+        'bagian_unit'   => $request->bagian_unit, // Sesuaikan dengan database (bukan unit_id)
+        'topik_bantuan' => $request->topik_bantuan, // Sesuaikan dengan database (bukan topic_id)
+        'nama'          => $request->nama,        // Sesuaikan dengan database (bukan user_name)
+        'email'         => $request->email,       // Sesuaikan dengan database (bukan user_email)
+        'no_hp'         => $request->no_hp,       // Sesuaikan dengan database (bukan user_phone)
+        'deskripsi'     => $request->deskripsi,
+        'penjelasan'    => $request->penjelasan,
         'status'        => 'Belum Selesai',
     ]);
 
-    return back()->with('success', 'Permintaan terkirim!');
+    return back()->with([
+        'success' => true,
+        'email' => $request->email
+    ]);
 }
     public function show($id)
     {
@@ -109,5 +106,19 @@ public function create()
 
     // Pastikan view yang dipanggil adalah 'welcome'
     return view('welcome', compact('units', 'topics'));
+}
+public function uploadImage(Request $request)
+{
+    if ($request->hasFile('file')) {
+        // 1. Simpan gambar ke folder 'public/uploads'
+        $path = $request->file('file')->store('uploads', 'public');
+
+        // 2. Froala WAJIB menerima link dalam format JSON seperti ini:
+        return response()->json([
+            'link' => asset('storage/' . $path)
+        ]);
+    }
+
+    return response()->json(['error' => 'File tidak ditemukan'], 400);
 }
 }

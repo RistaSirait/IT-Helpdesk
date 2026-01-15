@@ -50,8 +50,10 @@
             <div class="p-0 text-sm">
                 <table class="w-full border-collapse">
                     <tr class="border-b">
-                        <td class="bg-[#56C356] text-white p-3 font-bold w-1/3">Lokasi</td>
-                        <td class="p-3 text-gray-700">{{ $laporan->bagian_unit }}</td>
+                        <td class="bg-[#56C356] text-white p-3 font-bold w-1/3">Bagian/Unit</td>
+                        <td class="p-3 text-gray-700">
+                            {{ $laporan->unit->name ?? 'Unit tidak ditemukan' }}
+                        </td>
                     </tr>
                     <tr class="border-b">
                         <td class="bg-[#56C356] text-white p-3 font-bold">Email</td>
@@ -67,7 +69,9 @@
                     </tr>
                     <tr class="border-b">
                         <td class="bg-[#56C356] text-white p-3 font-bold">Topik</td>
-                        <td class="p-3 text-gray-700">{{ $laporan->topik_bantuan }}</td>
+                        <td class="p-3 text-gray-700">
+                            {{ $laporan->topic->name ?? 'Topik tidak ditemukan' }}
+                        </td>
                     </tr>
                     <tr class="border-b">
                         <td class="bg-[#56C356] text-white p-3 font-bold">Deskripsi Singkat</td>

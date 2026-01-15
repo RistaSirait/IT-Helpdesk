@@ -4,9 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BantuanController;
-use App\Http\Controllers\AdminController; // Sesuaikan dengan controller Anda
-use App\Exports\LaporanExport;
-use Maatwebsite\Excel\Facades\Excel;
+
 
 Route::get('/', [BantuanController::class, 'create'])->name('bantuan.create');
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');

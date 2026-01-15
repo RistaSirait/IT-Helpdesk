@@ -100,9 +100,9 @@
                 @forelse($laporans as $laporan)
                 <tr class="hover:bg-gray-50 transition cursor-pointer" onclick="window.location='/admin/detail/{{ $laporan->id }}'">
                     <td class="p-4 font-semibold text-gray-700">SAP{{ str_pad($laporan->id, 5, '0', STR_PAD_LEFT) }}</td>
-                    <td class="p-4 text-gray-500">{{ $laporan->bagian_unit }}</td>
+                    <td class="p-4">{{ $laporan->unit->name ?? '-' }}</td>
                     <td class="p-4">{{ $laporan->nama }}</td>
-                    <td class="p-4 truncate max-w-[150px]">{{ $laporan->topik_bantuan }}</td>
+                    <td class="p-4">{{ $laporan->topic->name ?? '-' }}</td>
                     <td class="p-4 truncate max-w-[150px] text-gray-400">{{ $laporan->deskripsi }}</td>
                     <td class="p-4">
                         <span class="px-3 py-1 rounded-full text-[10px] font-bold 

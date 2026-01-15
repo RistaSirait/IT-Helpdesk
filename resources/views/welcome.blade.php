@@ -139,24 +139,29 @@
         $(document).ready(function() {
             $('.searchable-select').select2({ allowClear: true });
 
-            // 1. Inisialisasi Froala dengan Toolbar Lengkap (Gambar 1)
-            new FroalaEditor('#froala-editor', {
+        new FroalaEditor('#froala-editor', {
     placeholderText: 'Berikan Penjelasan lengkap bisa dengan foto...',
-    
-    // Konfigurasi Upload Gambar
     imageUploadURL: "{{ route('froala.upload') }}",
     imageUploadParams: {
-        _token: "{{ csrf_token() }}" // Penting agar tidak terkena error 419
+        _token: "{{ csrf_token() }}"
     },
-    
-    scrollableContainer: 'body',
+    // TAMBAHKAN LOGIKA INI
+    events: {
+        'contentChanged': function () {
+            // Memastikan setiap perubahan di editor langsung masuk ke textarea
+            document.getElementById('froala-editor').value = this.html.get();
+        },
+        'initialized': function () {
+            // Sinkronisasi saat pertama kali dimuat
+            document.getElementById('froala-editor').value = this.html.get();
+        }
+    },
     toolbarButtons: [
         ['bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', 'fontFamily', 'fontSize', 'textColor', 'backgroundColor', 'inlineClass', 'inlineStyle', 'clearFormatting', 'align', 'formatOL', 'formatUL', 'outdent', 'indent', 'quote'],
         ['insertLink', 'insertImage', 'insertFile', 'insertVideo', 'insertTable', 'emoticons', 'specialCharacters', 'insertHR', 'undo', 'redo', 'selectAll', 'print', 'help', 'html']
     ]
 });
-
-            // 2. Logika Notifikasi Terkirim (Gambar 2)
+            
             @if(session('success'))
                 Swal.fire({
                     title: 'Terkirim',

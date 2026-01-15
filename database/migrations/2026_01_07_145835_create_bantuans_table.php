@@ -13,15 +13,15 @@ return new class extends Migration
 {
     Schema::create('bantuans', function (Blueprint $table) {
         $table->id();
+        $table->string('ticket_number')->unique(); // TAMBAHKAN BARIS INI
         $table->string('bagian_unit');
-        $table->string('email');
         $table->string('nama');
+        $table->string('email');
         $table->string('no_hp')->nullable();
         $table->string('topik_bantuan');
         $table->string('deskripsi');
-        $table->text('penjelasan')->nullable();
-        $table->json('files')->nullable();
-        $table->string('status')->default('Belum Selesai'); // Default agar muncul di dashboard
+        $table->longText('penjelasan')->nullable();
+        $table->string('status')->default('Belum Selesai');
         $table->timestamps();
     });
 }

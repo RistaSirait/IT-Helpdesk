@@ -2,7 +2,7 @@
 
 namespace App\Exports;
 
-use App\Models\Bantuan;
+use App\Models\Bantuan; // Menggunakan model Bantuan
 use Maatwebsite\Excel\Concerns\FromCollection; 
 use Maatwebsite\Excel\Concerns\WithHeadings;  
 use Maatwebsite\Excel\Concerns\WithMapping;    
@@ -14,9 +14,13 @@ class BantuanExport implements FromCollection, WithHeadings, WithMapping
     */
     public function collection()
     {
+        // Mengambil semua data dari tabel bantuans
         return Bantuan::all();
     }
 
+    /**
+     * Mengatur Header (Judul Kolom) di Excel
+     */
     public function headings(): array
     {
         return [
@@ -24,6 +28,7 @@ class BantuanExport implements FromCollection, WithHeadings, WithMapping
             'Bagian/Unit',
             'Nama',
             'Email',
+            'No. HP',
             'Topik',
             'Deskripsi',
             'Status',
@@ -31,17 +36,22 @@ class BantuanExport implements FromCollection, WithHeadings, WithMapping
         ];
     }
 
-    public function map($laporan): array
-    {
-        return [
-            'SAP' . str_pad($laporan->id, 5, '0', STR_PAD_LEFT), // Format: SAP00001
-            $laporan->bagian_unit,
-            $laporan->nama,
-            $laporan->email,
-            $laporan->topik_bantuan,
-            $laporan->deskripsi,
-            $laporan->status ?? 'Belum Selesai',
-            $laporan->created_at->format('d/m/Y H:i'),
-        ];
-    }
+    /**
+     * Memetakan data dari database ke kolom Excel
+     * @param mixed $bantuan
+     */
+    public function map($bantuan): array
+{
+    return [
+        $bantuan->ticket_number,
+        $bantuan->unit->name ?? 'Unit Tidak Ditemukan',   // Mengambil kolom 'name' dari tabel units
+        $bantuan->nama,
+        $bantuan->email,
+        $bantuan->no_hp,
+        $bantuan->topic->name ?? 'Topik Tidak Ditemukan', // Mengambil kolom 'name' dari tabel topics
+        $bantuan->deskripsi,
+        $bantuan->status ?? 'Belum Selesai',
+        $bantuan->created_at ? $bantuan->created_at->format('d/m/Y H:i') : '-',
+    ];
+}
 }
